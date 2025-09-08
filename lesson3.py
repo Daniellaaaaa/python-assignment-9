@@ -65,7 +65,9 @@ class BankAccount:
 
 
     def freeze(self, acc):
-        if self.admin == True:
+        if acc.account_name == self.account_name:
+            return "I can't freeze/unfreeze myself"
+        elif self.admin == True:
             if acc.freezed == False:
                 acc.freezed = True
                 return f"{acc.account_name} Account freezed"
@@ -78,6 +80,8 @@ class BankAccount:
 
 
     def unfreeze(self, acc):
+        if acc.account_name == self.account_name:
+            return "I can't unfreeze/freeze myself"
         if self.admin == True:
             if acc.freezed == True:
                 acc.freezed = False
